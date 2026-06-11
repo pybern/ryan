@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiteBoard | Food reviews for hungry people</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar" aria-label="Primary navigation">
+          <a class="brand" href="#top" aria-label="BiteBoard home">
+            <span class="brand-mark">bb</span>
+            <span>BiteBoard</span>
+          </a>
+          <div class="topbar-actions">
+            <a href="#reviews" class="nav-link">Reviews</a>
+            <a href="#add-review" class="nav-link">Add yours</a>
+            <button class="ghost-button" id="reset-demo" type="button">Reset demo</button>
+          </div>
+        </nav>
+
+        <section class="hero-grid" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Session-only demo app</p>
+            <h1>Find the next plate worth talking about.</h1>
+            <p class="hero-lede">
+              Browse mock foodie spots, add reviews, drop comments, favorite places,
+              and watch everything persist in your current browser session.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#restaurants">Explore bites</a>
+              <a class="secondary-button" href="#add-review">Write a review</a>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Featured dish">
+            <div class="dish-badge">New craving</div>
+            <div class="hero-dish">🍜</div>
+            <h2 id="hero-feature-name">Golden Hour Ramen</h2>
+            <p id="hero-feature-copy">Silky miso broth, jammy eggs, and a chili crisp finish.</p>
+            <div class="hero-rating" id="hero-feature-rating" aria-label="Featured rating"></div>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section class="stats-strip" aria-label="App statistics">
+          <article>
+            <span id="stat-spots">0</span>
+            <p>food spots</p>
+          </article>
+          <article>
+            <span id="stat-reviews">0</span>
+            <p>reviews</p>
+          </article>
+          <article>
+            <span id="stat-comments">0</span>
+            <p>comments</p>
+          </article>
+          <article>
+            <span id="stat-average">0.0</span>
+            <p>avg rating</p>
+          </article>
+        </section>
+
+        <section class="toolbar" id="restaurants" aria-label="Find restaurants">
+          <div>
+            <p class="eyebrow">Taste radar</p>
+            <h2>Explore today's mock picks</h2>
+          </div>
+          <div class="filters" role="search">
+            <label class="search-field" for="search">
+              <span>Search</span>
+              <input id="search" type="search" placeholder="Tacos, sushi, dessert..." />
+            </label>
+            <label for="cuisine-filter">
+              <span>Cuisine</span>
+              <select id="cuisine-filter">
+                <option value="all">All cuisines</option>
+              </select>
+            </label>
+            <label for="sort-filter">
+              <span>Sort</span>
+              <select id="sort-filter">
+                <option value="top-rated">Top rated</option>
+                <option value="most-reviewed">Most reviewed</option>
+                <option value="newest">Newest reviews</option>
+                <option value="favorites">Favorites first</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div>
+            <div class="section-heading">
+              <h2>Restaurants</h2>
+              <p id="result-count">Showing all spots</p>
+            </div>
+            <div class="restaurant-grid" id="restaurant-list" aria-live="polite"></div>
+          </div>
+
+          <aside class="detail-panel" id="detail-panel" aria-live="polite">
+            <div class="empty-state">
+              <span>🍽️</span>
+              <h2>Choose a spot</h2>
+              <p>Select a restaurant to read reviews, add comments, and leave your own take.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="review-composer" id="add-review">
+          <div>
+            <p class="eyebrow">Add your take</p>
+            <h2>Review the dish that made your day</h2>
+            <p>
+              Reviews and comments are stored only in this tab's session storage so
+              the demo stays lightweight and database-free.
+            </p>
+          </div>
+          <form id="review-form" class="card-form">
+            <div class="form-grid">
+              <label>
+                Restaurant
+                <select id="review-restaurant" required></select>
+              </label>
+              <label>
+                Your name
+                <input id="review-name" type="text" placeholder="Avery Foodie" required />
+              </label>
+              <label>
+                Rating
+                <select id="review-rating" required>
+                  <option value="5">5 - unforgettable</option>
+                  <option value="4">4 - would return</option>
+                  <option value="3">3 - solid</option>
+                  <option value="2">2 - needs work</option>
+                  <option value="1">1 - skip it</option>
+                </select>
+              </label>
+              <label>
+                Visit type
+                <select id="review-visit">
+                  <option>Dinner</option>
+                  <option>Lunch</option>
+                  <option>Brunch</option>
+                  <option>Takeout</option>
+                  <option>Date night</option>
+                </select>
+              </label>
+              <label>
+                Must-order dish
+                <input id="review-dish" type="text" placeholder="Crispy chili noodles" required />
+              </label>
+              <label>
+                Food emoji
+                <input id="review-emoji" type="text" maxlength="4" placeholder="🍕" />
+              </label>
+            </div>
+            <label>
+              Review
+              <textarea
+                id="review-body"
+                rows="5"
+                placeholder="Tell us about the vibe, service, flavor, and whether you would go back."
+                required
+              ></textarea>
+            </label>
+            <button class="primary-button" type="submit">Post review</button>
+          </form>
+        </section>
+
+        <section class="activity" id="reviews">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Fresh chatter</p>
+              <h2>Latest community notes</h2>
+            </div>
+          </div>
+          <div id="activity-feed" class="activity-feed"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="restaurant-card-template">
+      <article class="restaurant-card">
+        <button class="favorite-button" type="button" aria-label="Toggle favorite">♡</button>
+        <div class="restaurant-photo"></div>
+        <div class="restaurant-card-body">
+          <div class="card-title-row">
+            <div>
+              <p class="card-meta"></p>
+              <h3></h3>
+            </div>
+            <span class="rating-pill"></span>
+          </div>
+          <p class="card-description"></p>
+          <div class="tag-list"></div>
+          <button class="secondary-button view-button" type="button">View reviews</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="comment-form-template">
+      <form class="comment-form">
+        <input name="author" type="text" placeholder="Your name" required />
+        <input name="comment" type="text" placeholder="Add a comment..." required />
+        <button type="submit">Comment</button>
+      </form>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
